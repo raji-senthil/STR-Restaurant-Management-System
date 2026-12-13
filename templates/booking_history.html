@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Booking History - STR Restaurant{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+    <h2 class="section-title" style="margin-bottom: 0;">Table Booking History</h2>
+    <a href="{{ url_for('reservation') }}" class="btn btn-primary btn-sm">+ New Reservation</a>
+</div>
+
+<div class="info-box" style="margin-bottom: 1.5rem;">
+    <form method="GET" action="{{ url_for('booking_history') }}" style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+        <label for="phone" style="font-weight: 600;">Lookup by Phone Number:</label>
+        <input type="tel" id="phone" name="phone" class="form-control" style="max-width: 240px;" value="{{ phone_query }}" placeholder="Enter phone number">
+        <button type="submit" class="btn btn-brown">Find Bookings</button>
+    </form>
+</div>
+
+{% if bookings %}
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Customer</th>
+                <th>Table</th>
+                <th>Date &amp; Time</th>
+                <th>Guests &amp; Purpose</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td><strong>{{ b.booking_code }}</strong></td>
+                <td>{{ b.customer_name }}<br><small>{{ b.phone }}</small></td>
+                <td><strong>{{ b.table.table_number }}</strong><br><small>{{ b.table.arrangement }}</small></td>
+                <td>{{ b.date }}<br><small>{{ b.time_slot }}</small></td>
+                <td>{{ b.guests }} Guests<br><small>{{ b.purpose }}</small></td>
+                <td>
+                    <span class="badge {% if b.status == 'Cancelled' %}badge-cancelled{% else %}badge-confirmed{% endif %}">
+                        {{ b.status }}
+                    </span>
+                </td>
+                <td>
+                    {% if b.status != 'Cancelled' %}
+                    <form method="POST" action="{{ url_for('reschedule_booking', booking_code=b.booking_code) }}" style="margin-bottom: 0.5rem;">
+                        <input type="date" name="new_date" class="form-control" style="padding: 0.25rem; font-size: 0.8rem; margin-bottom: 0.25rem;" required>
+                        <select name="new_time_slot" class="form-control" style="padding: 0.25rem; font-size: 0.8rem; margin-bottom: 0.25rem;" required>
+                            {% for slot in time_slots %}
+                                <option value="{{ slot }}">{{ slot }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-brown btn-sm" style="width: 100%;">Reschedule</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('cancel_booking', booking_code=b.booking_code) }}" onsubmit="return confirm('Cancel this reservation?');">
+                        <button type="submit" class="btn btn-danger btn-sm" style="width: 100%;">Cancel</button>
+                    </form>
+                    {% else %}
+                        <span style="color: var(--text-muted); font-size: 0.85rem;">Cancelled</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="info-box" style="text-align: center; padding: 2rem;">
+    <p>No table bookings found. Enter your phone number above or make a new reservation.</p>
+</div>
+{% endif %}
+{% endblock %}

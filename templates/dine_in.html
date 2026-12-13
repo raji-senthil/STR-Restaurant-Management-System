@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Dine-In & Walk-In Ordering - STR Restaurant{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Dine-In &amp; Walk-In Restaurant Ordering</h2>
+<p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+    For customers dining inside STR Restaurant — whether you have a prior table reservation or walked in directly.
+</p>
+
+<form method="POST" action="{{ url_for('dine_in') }}">
+    <div class="two-col" style="margin-bottom: 1.75rem;">
+        <div class="info-box">
+            <h3 style="color: var(--brown-dark); margin-bottom: 1rem;">1. Customer &amp; Table Details</h3>
+            <div class="form-group">
+                <label for="customer_type">Customer Type</label>
+                <select id="customer_type" name="customer_type" class="form-control">
+                    <option value="Walk-in">Walk-in Customer (No Reservation)</option>
+                    <option value="Reserved">Customer with Prior Table Reservation</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="booking_code">Booking ID (If Reserved)</label>
+                <input type="text" id="booking_code" name="booking_code" class="form-control" placeholder="e.g., BK-12345 (optional for walk-in)">
+            </div>
+            <div class="form-group">
+                <label for="table_number">Table Number (Required for Walk-In)</label>
+                <select id="table_number" name="table_number" class="form-control">
+                    <option value="">-- Select Table --</option>
+                    {% for t in tables %}
+                        <option value="{{ t.table_number }}">{{ t.table_number }} ({{ t.capacity }} seats - {{ t.purpose }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="customer_name">Customer Name</label>
+                <input type="text" id="customer_name" name="customer_name" class="form-control" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter phone number" required>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3 style="color: var(--brown-dark); margin-bottom: 0.75rem;">Restaurant Payment Info</h3>
+            <p style="margin-bottom: 0.75rem;">
+                Dine-in orders are prepared immediately and served directly to your table. A <strong>5% GST</strong> tax is added to generate the restaurant bill.
+            </p>
+            <p style="margin-bottom: 1rem;">
+                <strong>Payment Method:</strong> Restaurant Payment (Counter / Table Billing).
+            </p>
+            {% if active_bookings %}
+            <h4 style="color: var(--brown-dark); margin-bottom: 0.4rem;">Recent Active Reservations</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted);">
+                {% for b in active_bookings[:5] %}
+                    <li><strong>{{ b.booking_code }}</strong> — {{ b.customer_name }} (Table {{ b.table.table_number }}, {{ b.date }})</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="info-box">
+        <h3 style="color: var(--brown-dark); margin-bottom: 1rem;">2. Select Food Items &amp; Quantities</h3>
+        <div class="table-responsive" style="margin-bottom: 1.25rem;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Food Item</th>
+                        <th>Price</th>
+                        <th style="width: 130px;">Quantity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in food_items %}
+                    <tr>
+                        <td>{{ item.category }}</td>
+                        <td><strong>{{ item.name }}</strong></td>
+                        <td>₹{{ "%.0f"|format(item.price) }}</td>
+                        <td>
+                            <input type="number" name="qty_{{ item.id }}" min="0" max="20" value="0" class="form-control" style="padding: 0.35rem 0.5rem;">
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <button type="submit" class="btn btn-primary">Place Dine-In Order &amp; Generate Bill</button>
+    </div>
+</form>
+{% endblock %}

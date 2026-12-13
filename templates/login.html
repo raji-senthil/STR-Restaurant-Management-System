@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Customer Login - STR Restaurant{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2 class="section-title">Customer Login</h2>
+    <p style="margin-bottom: 1.2rem; color: var(--text-muted);">Log in using your registered email and password.</p>
+
+    <form method="POST" action="{{ url_for('login', next=request.args.get('next', '')) }}">
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+    </form>
+
+    <p style="margin-top: 1rem; text-align: center; font-size: 0.92rem;">
+        New customer? <a href="{{ url_for('register') }}" style="color: var(--burgundy); font-weight: 600;">Register here</a>
+    </p>
+</div>
+{% endblock %}

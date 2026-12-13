@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <rect width="400" height="280" fill="#F3ECE1"/>
+  <!-- Plate -->
+  <ellipse cx="200" cy="168" rx="130" ry="68" fill="#FFFFFF" stroke="#5C3A21" stroke-width="5"/>
+  <!-- Cake slice -->
+  <polygon points="120,175 195,175 195,120 120,145" fill="#4A2E1B" stroke="#2E1E12" stroke-width="2.5"/>
+  <polygon points="120,145 195,120 185,112 112,137" fill="#800020"/>
+  <circle cx="155" cy="122" r="7" fill="#C62828"/>
+  <!-- Ice cream scoops -->
+  <path d="M230,165 L275,165 L265,195 L240,195 Z" fill="#8D6E63"/>
+  <circle cx="245" cy="148" r="20" fill="#FFF8E1" stroke="#D7CCC8" stroke-width="2"/>
+  <circle cx="268" cy="152" r="18" fill="#F48FB1" stroke="#D81B60" stroke-width="1.5"/>
+  <circle cx="255" cy="130" r="18" fill="#6D4C41"/>
+  <text x="200" y="45" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#4A2E1B">Ice Cream &amp; Cakes</text>
+  <text x="200" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" fill="#6C584C">Fresh Scoops &amp; Bakery Slices</text>
+</svg>

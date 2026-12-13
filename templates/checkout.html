@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Checkout - STR Restaurant{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Online Food Ordering - Checkout</h2>
+
+<div class="two-col">
+    <div class="info-box">
+        <h3 style="color: var(--brown-dark); margin-bottom: 1rem;">Delivery &amp; Payment Details</h3>
+        <form method="POST" action="{{ url_for('checkout') }}">
+            <div class="form-group">
+                <label for="customer_name">Customer Name</label>
+                <input type="text" id="customer_name" name="customer_name" class="form-control" value="{{ user.name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" value="{{ user.phone }}" required>
+            </div>
+            <div class="form-group">
+                <label for="delivery_address">Delivery Address</label>
+                <textarea id="delivery_address" name="delivery_address" rows="3" class="form-control" required>{{ user.address }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.35rem;">
+                    <label style="font-weight: 500; cursor: pointer;">
+                        <input type="radio" name="payment_method" id="pay_cod" value="Cash on Delivery" checked onchange="togglePaymentDemo()">
+                        Cash on Delivery
+                    </label>
+                    <label style="font-weight: 500; cursor: pointer;">
+                        <input type="radio" name="payment_method" id="pay_online" value="Online Payment" onchange="togglePaymentDemo()">
+                        Online Payment (Demo Gateway)
+                    </label>
+                </div>
+            </div>
+
+            <div id="demoPaymentBox" class="alert alert-info" style="display: none; margin-bottom: 1rem;">
+                <strong>Demo Online Payment Mode:</strong> This is a simulated college project payment gateway. No real money is charged.
+                <div class="form-group" style="margin-top: 0.65rem; margin-bottom: 0.4rem;">
+                    <label for="demo_upi">UPI ID / Demo Card (Optional)</label>
+                    <input type="text" id="demo_upi" class="form-control" placeholder="demo@upi or 4111-XXXX-XXXX-1111">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Place Order (₹{{ "%.2f"|format(total) }})</button>
+        </form>
+    </div>
+
+    <div class="info-box">
+        <h3 style="color: var(--brown-dark); margin-bottom: 1rem;">Order Summary</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Food Item</th>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ "%.2f"|format(item.line_total) }}</td>
+                    </tr>
+                    {% endfor %}
+                    <tr>
+                        <td colspan="2"><strong>Subtotal</strong></td>
+                        <td>₹{{ "%.2f"|format(subtotal) }}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><strong>Tax (5% GST)</strong></td>
+                        <td>₹{{ "%.2f"|format(tax) }}</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="2">Total Amount</td>
+                        <td>₹{{ "%.2f"|format(total) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Profile - STR Restaurant{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2 class="section-title">Customer Profile</h2>
+    <form method="POST" action="{{ url_for('profile') }}">
+        <div class="form-group">
+            <label for="name">Customer Name</label>
+            <input type="text" id="name" name="name" class="form-control" value="{{ user.name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" value="{{ user.email }}" disabled>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" class="form-control" value="{{ user.phone }}" required>
+        </div>
+        <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="3" class="form-control" required>{{ user.address }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Update Profile</button>
+    </form>
+    <div style="margin-top: 1.25rem; display: flex; justify-content: space-between;">
+        <a href="{{ url_for('order_history') }}" class="btn btn-outline btn-sm">View Order History</a>
+        <a href="{{ url_for('booking_history') }}" class="btn btn-outline btn-sm">View Booking History</a>
+    </div>
+</div>
+{% endblock %}

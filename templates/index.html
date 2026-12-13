@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Home - STR Restaurant{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+    <div class="hero-text">
+        <h1>Welcome to STR Restaurant</h1>
+        <p>
+            Experience the authentic taste of Tamil Nadu and South Indian home-style cooking.
+            Freshly steamed Idli, crispy Masala Dosa, traditional Banana Leaf Meals, aromatic Chicken Biryani, and Madurai Jigarthanda served with warmth.
+        </p>
+        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+            <a href="{{ url_for('menu') }}" class="btn btn-primary">Explore Food Menu</a>
+            <a href="{{ url_for('reservation') }}" class="btn btn-outline">Book a Table</a>
+            <a href="{{ url_for('dine_in') }}" class="btn btn-brown">Dine-In Order</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="STR Restaurant Tamil Nadu Feast">
+    </div>
+</section>
+
+<section id="about" class="section-block">
+    <h2 class="section-title">About STR Restaurant</h2>
+    <div class="info-box">
+        <p style="margin-bottom: 0.75rem;">
+            <strong>STR Restaurant</strong> brings together traditional Tamil Nadu hospitality and freshly prepared South Indian dishes.
+            Whether you are stopping by for a quick morning tiffin, enjoying a full South Indian lunch meal with family, ordering online for home delivery, or reserving a table for a special gathering, we serve every dish fresh and piping hot.
+        </p>
+        <p style="color: var(--text-muted);">
+            We support both <strong>Online Home Delivery</strong> and <strong>Dine-In / Walk-In</strong> dining with dedicated seating arrangements for families, friends, business meetings, and couples.
+        </p>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Food Categories</h2>
+    <div class="category-pills">
+        {% for cat in categories %}
+            <a href="{{ url_for('menu', category=cat) }}" class="pill">{{ cat }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Popular Food Items</h2>
+    <div class="card-grid">
+        {% for item in popular_items %}
+        <div class="food-card">
+            <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}">
+            <div class="food-card-body">
+                <span class="food-category-tag">{{ item.category }}</span>
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <div class="food-card-footer">
+                    <span class="price">₹{{ "%.0f"|format(item.price) }}</span>
+                    <form action="{{ url_for('add_to_cart', item_id=item.id) }}" method="POST">
+                        <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Special Dishes</h2>
+    <div class="card-grid">
+        {% for item in special_items %}
+        <div class="food-card">
+            <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}">
+            <div class="food-card-body">
+                <span class="food-category-tag">{{ item.category }}</span>
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <div class="food-card-footer">
+                    <span class="price">₹{{ "%.0f"|format(item.price) }}</span>
+                    <form action="{{ url_for('add_to_cart', item_id=item.id) }}" method="POST">
+                        <button type="submit" class="btn btn-brown btn-sm">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="contact" class="section-block">
+    <h2 class="section-title">Contact Information</h2>
+    <div class="two-col">
+        <div class="info-box">
+            <h3 style="color: var(--brown-dark); margin-bottom: 0.6rem;">Visit Us</h3>
+            <p><strong>Address:</strong> No. 42, Anna Salai, Madurai, Tamil Nadu - 625001</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Email:</strong> contact@strrestaurant.in</p>
+        </div>
+        <div class="info-box">
+            <h3 style="color: var(--brown-dark); margin-bottom: 0.6rem;">Opening Hours</h3>
+            <p><strong>Breakfast:</strong> 07:00 AM – 11:00 AM</p>
+            <p><strong>Lunch:</strong> 12:00 PM – 03:30 PM</p>
+            <p><strong>Dinner &amp; Snacks:</strong> 06:30 PM – 10:30 PM</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

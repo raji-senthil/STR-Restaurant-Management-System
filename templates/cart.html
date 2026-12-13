@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Food Cart - STR Restaurant{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Your Food Cart &amp; Bill</h2>
+
+{% if items %}
+<div class="table-responsive" style="margin-bottom: 1.5rem;">
+    <table>
+        <thead>
+            <tr>
+                <th>Food Item</th>
+                <th>Category</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td><strong>{{ item.name }}</strong></td>
+                <td>{{ item.category }}</td>
+                <td>₹{{ "%.2f"|format(item.price) }}</td>
+                <td>
+                    <div style="display: flex; align-items: center; gap: 0.4rem;">
+                        <form action="{{ url_for('update_cart', item_id=item.id) }}" method="POST" style="display:inline;">
+                            <input type="hidden" name="action" value="decrease">
+                            <button type="submit" class="btn btn-outline btn-sm">-</button>
+                        </form>
+                        <span style="min-width: 24px; text-align: center; font-weight: 600;">{{ item.quantity }}</span>
+                        <form action="{{ url_for('update_cart', item_id=item.id) }}" method="POST" style="display:inline;">
+                            <input type="hidden" name="action" value="increase">
+                            <button type="submit" class="btn btn-outline btn-sm">+</button>
+                        </form>
+                    </div>
+                </td>
+                <td>₹{{ "%.2f"|format(item.line_total) }}</td>
+                <td>
+                    <form action="{{ url_for('update_cart', item_id=item.id) }}" method="POST" style="display:inline;">
+                        <input type="hidden" name="action" value="remove">
+                        <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="4" style="text-align: right;"><strong>Subtotal</strong></td>
+                <td colspan="2"><strong>₹{{ "%.2f"|format(subtotal) }}</strong></td>
+            </tr>
+            <tr>
+                <td colspan="4" style="text-align: right;"><strong>GST Tax (5%)</strong></td>
+                <td colspan="2"><strong>₹{{ "%.2f"|format(tax) }}</strong></td>
+            </tr>
+            <tr class="total-row">
+                <td colspan="4" style="text-align: right;">Final Amount</td>
+                <td colspan="2">₹{{ "%.2f"|format(total) }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+    <div style="display: flex; gap: 0.75rem;">
+        <a href="{{ url_for('menu') }}" class="btn btn-outline">Add More Items</a>
+        <form action="{{ url_for('clear_cart') }}" method="POST">
+            <button type="submit" class="btn btn-danger">Clear Cart</button>
+        </form>
+    </div>
+    <a href="{{ url_for('checkout') }}" class="btn btn-primary">Proceed to Checkout</a>
+</div>
+{% else %}
+<div class="info-box" style="text-align: center; padding: 2.5rem;">
+    <p style="margin-bottom: 1rem; font-size: 1.05rem;">Your cart is currently empty.</p>
+    <a href="{{ url_for('menu') }}" class="btn btn-primary">Browse Food Menu</a>
+</div>
+{% endif %}
+{% endblock %}

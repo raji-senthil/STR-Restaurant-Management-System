@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Table Reservation - STR Restaurant{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+    <h2 class="section-title" style="margin-bottom: 0;">Table Reservation</h2>
+    <a href="{{ url_for('booking_history') }}" class="btn btn-outline btn-sm">View Booking History</a>
+</div>
+
+<div class="two-col">
+    <div class="info-box">
+        <h3 style="color: var(--brown-dark); margin-bottom: 1rem;">Reserve a Table</h3>
+        <form method="POST" action="{{ url_for('reservation') }}">
+            <div class="form-group">
+                <label for="customer_name">Customer Name</label>
+                <input type="text" id="customer_name" name="customer_name" class="form-control" value="{{ user.name if user else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" value="{{ user.phone if user else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label for="res_date">Date</label>
+                <input type="date" id="res_date" name="date" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="res_time">Time Slot</label>
+                <select id="res_time" name="time_slot" class="form-control" required>
+                    {% for slot in time_slots %}
+                        <option value="{{ slot }}">{{ slot }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="res_guests">Number of Guests</label>
+                <input type="number" id="res_guests" name="guests" class="form-control" min="1" max="8" value="2" required>
+            </div>
+            <div class="form-group">
+                <label for="res_purpose">Meeting Purpose</label>
+                <select id="res_purpose" name="purpose" class="form-control" required>
+                    {% for p in purposes %}
+                        <option value="{{ p }}">{{ p }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="res_table_id">Select Available Table</label>
+                <select id="res_table_id" name="table_id" class="form-control" required>
+                    <option value="">Loading available tables...</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="special_requests">Special Requests (Optional)</label>
+                <textarea id="special_requests" name="special_requests" rows="2" class="form-control" placeholder="e.g., High chair needed, window seat"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Table Reservation</button>
+        </form>
+    </div>
+
+    <div>
+        <div class="info-box" style="margin-bottom: 1.5rem;">
+            <h3 style="color: var(--brown-dark); margin-bottom: 0.75rem;">Available Tables for Your Selection</h3>
+            <div id="availableTablesInfo">
+                <p style="color: var(--text-muted);">Select date, time, guests, and meeting purpose to see available tables.</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3 style="color: var(--brown-dark); margin-bottom: 0.75rem;">Table Arrangements by Purpose</h3>
+            <ul style="padding-left: 1.2rem; line-height: 1.8;">
+                <li><strong>Family Meeting:</strong> Spacious rectangular &amp; round tables (6–8 seats) in a quiet family zone.</li>
+                <li><strong>Friends Meeting:</strong> Lively central tables and bench seating (4–6 seats).</li>
+                <li><strong>Business / Work Meeting:</strong> Quiet executive tables with power outlets and calm ambiance.</li>
+                <li><strong>Couples Meeting:</strong> Cozy 2-seater tables by the garden window with warm burgundy accents.</li>
+            </ul>
+            <p style="margin-top: 0.85rem; color: var(--text-muted); font-size: 0.9rem;">
+                <em>Walk-in guests without reservations are also welcome! Use our <a href="{{ url_for('dine_in') }}" style="color: var(--burgundy); text-decoration: underline;">Dine-In Ordering</a> page at your table.</em>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

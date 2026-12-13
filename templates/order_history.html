@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Order History - STR Restaurant{% endblock %}
+
+{% block content %}
+<h2 class="section-title">My Order History &amp; Bills</h2>
+
+{% if orders %}
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Type</th>
+                <th>Items</th>
+                <th>Total Amount</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td><strong>{{ order.order_code }}</strong></td>
+                <td>{{ order.order_type }}{% if order.table_number %} ({{ order.table_number }}){% endif %}</td>
+                <td>
+                    {% for it in order.items %}
+                        {{ it.food_name }} x{{ it.quantity }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+                <td>₹{{ "%.2f"|format(order.total_amount) }}</td>
+                <td>
+                    {% if order.payment %}
+                        {{ order.payment.payment_method }}<br>
+                        <small style="color: var(--text-muted);">{{ order.payment.payment_status }}</small>
+                    {% endif %}
+                </td>
+                <td>
+                    <span class="badge {% if order.status == 'Cancelled' %}badge-cancelled{% elif order.status == 'Delivered' %}badge-delivered{% else %}badge-confirmed{% endif %}">
+                        {{ order.status }}
+                    </span>
+                </td>
+                <td>{{ order.created_at.strftime('%d-%m-%Y %I:%M %p') }}</td>
+                <td>
+                    <a href="{{ url_for('order_tracking', order_code=order.order_code) }}" class="btn btn-outline btn-sm">Track / Bill</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="info-box" style="text-align: center; padding: 2rem;">
+    <p style="margin-bottom: 1rem;">You have not placed any orders yet.</p>
+    <a href="{{ url_for('menu') }}" class="btn btn-primary">Order Food Now</a>
+</div>
+{% endif %}
+{% endblock %}

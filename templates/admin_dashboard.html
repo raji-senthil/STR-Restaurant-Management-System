@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - STR Restaurant{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+    <h2 class="section-title" style="margin-bottom: 0;">STR Restaurant - Admin Panel</h2>
+    <div style="display: flex; gap: 0.6rem;">
+        <a href="{{ url_for('admin_menu') }}" class="btn btn-outline btn-sm">Manage Menu Items</a>
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-danger btn-sm">Admin Logout</a>
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="info-box">
+        <h3 style="color: var(--brown-dark); margin-bottom: 0.6rem;">1. Customer Details</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">
+            View all registered customers (Customer ID, Customer Name, Phone Number, and Address).
+        </p>
+        <p style="margin-bottom: 1.25rem;"><strong>Total Registered Customers:</strong> {{ total_customers }}</p>
+        <a href="{{ url_for('customer_details') }}" class="btn btn-primary">View Customer Details</a>
+    </div>
+
+    <div class="info-box">
+        <h3 style="color: var(--brown-dark); margin-bottom: 0.6rem;">2. Food Order Details &amp; Weekly Sales</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">
+            View customer food orders, update order status, and check the Weekly Food Sales table.
+        </p>
+        <p style="margin-bottom: 1.25rem;"><strong>Total Food Orders:</strong> {{ total_orders }}</p>
+        <a href="{{ url_for('order_details') }}" class="btn btn-primary">View Orders &amp; Weekly Sales</a>
+    </div>
+</div>
+{% endblock %}

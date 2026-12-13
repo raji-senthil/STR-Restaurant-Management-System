@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Food Order Details & Weekly Sales - Admin{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+    <h2 class="section-title" style="margin-bottom: 0;">Food Order Details &amp; Weekly Food Sales</h2>
+    <div style="display: flex; gap: 0.6rem;">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline btn-sm">Admin Home</a>
+        <a href="{{ url_for('customer_details') }}" class="btn btn-brown btn-sm">Customer Details</a>
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+</div>
+
+<section class="section-block">
+    <h3 style="color: var(--brown-dark); margin-bottom: 0.75rem;">Customer Food Orders</h3>
+    {% if orders %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Food Item</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Order Date</th>
+                    <th>Payment</th>
+                    <th>Order Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td><strong>{{ order.order_code }}</strong><br><small>{{ order.order_type }}</small></td>
+                    <td>{{ order.customer_name }}</td>
+                    <td>
+                        {% for item in order.items %}
+                            {{ item.food_name }}{% if not loop.last %}<br>{% endif %}
+                        {% endfor %}
+                    </td>
+                    <td>
+                        {% for item in order.items %}
+                            {{ item.quantity }}{% if not loop.last %}<br>{% endif %}
+                        {% endfor %}
+                    </td>
+                    <td>₹{{ "%.2f"|format(order.total_amount) }}</td>
+                    <td>{{ order.created_at.strftime('%d-%m-%Y %I:%M %p') }}</td>
+                    <td>
+                        {% if order.payment %}
+                            {{ order.payment.payment_method }}<br>
+                            <small>({{ order.payment.payment_status }})</small>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="badge {% if order.status == 'Cancelled' %}badge-cancelled{% elif order.status == 'Delivered' %}badge-delivered{% else %}badge-confirmed{% endif %}">
+                            {{ order.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin_update_order_status', order_id=order.id) }}" style="display: flex; gap: 0.35rem;">
+                            <select name="status" class="form-control" style="padding: 0.25rem; font-size: 0.85rem;">
+                                {% for st in statuses %}
+                                    <option value="{{ st }}" {% if order.status == st %}selected{% endif %}>{{ st }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="info-box">
+        <p>No food orders recorded yet.</p>
+    </div>
+    {% endif %}
+</section>
+
+<section class="section-block">
+    <h3 style="color: var(--brown-dark); margin-bottom: 0.4rem;">Weekly Food Sales Table</h3>
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.85rem;">
+        Food items sold during the current week (since {{ week_start.strftime('%d %b %Y') }}).
+    </p>
+    <div class="table-responsive" style="max-width: 650px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Food Name</th>
+                    <th>Quantity Sold</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if weekly_sales %}
+                    {% for row in weekly_sales %}
+                    <tr>
+                        <td>{{ row.food_name }}</td>
+                        <td>{{ row.qty_sold }}</td>
+                        <td>₹{{ "%.2f"|format(row.total_amount) }}</td>
+                    </tr>
+                    {% endfor %}
+                    <tr class="total-row">
+                        <td>Total</td>
+                        <td>{{ total_weekly_qty }}</td>
+                        <td>₹{{ "%.2f"|format(total_weekly_amount) }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3" style="text-align: center;">No food items sold yet this week.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
