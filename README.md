@@ -36,3 +36,43 @@ STR-Restaurant-Management-System/
 ## How to Run Locally
 
 1. Clone the repository:
+
+   ```
+   git clone https://github.com/raji-senthil/STR-Restaurant-Management-System.git
+   cd STR-Restaurant-Management-System
+   ```
+
+2. Create and activate a virtual environment (Windows):
+
+   ```
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+
+3. Install the dependencies:
+
+   ```
+   pip install -r requirements.txt
+   ```
+
+4. Load the initial data:
+
+   ```
+   python seed.py
+   ```
+
+5. Start the application:
+
+   ```
+   python app.py
+   ```
+
+6. Open http://127.0.0.1:5000 in your browser.
+
+## Author
+
+**Rajeshwari S**, MCA student at Madurai Kamaraj University
+
+- Portfolio: https://raji-senthil.github.io
+- LinkedIn: https://www.linkedin.com/in/rajeshwari-s-7a97a6454
+- GitHub: https://github.com/raji-senthil
